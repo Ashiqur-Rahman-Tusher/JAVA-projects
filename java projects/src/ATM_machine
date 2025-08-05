@@ -1,0 +1,76 @@
+import javax.swing.*;
+public class ATM_machine {
+    public static void main (String[] args){
+        JOptionPane.showMessageDialog(null,"          WELCOME\n              " +
+                "     To\n        TUSHER~ATM");
+
+        String pin = JOptionPane.showInputDialog(null,"Enter your Pin number",
+                "PIN",JOptionPane.QUESTION_MESSAGE);
+
+        String options = JOptionPane.showInputDialog(null,
+                "Welcome Your Account\nYou Need To Choose\n[1] Withdraw\n[2] Deposit\n[3] Cheak Balance\n[4] Exit",
+                "Options",JOptionPane.QUESTION_MESSAGE);
+        int cheak = Integer.parseInt(options);
+
+        //atm acc = new atm();
+        double balance = 500;
+
+        for(int i=1;cheak!=4;i++){
+           switch (cheak) {
+               case 1:
+                   String withdraw = JOptionPane.showInputDialog(null,
+                           "How much money you withdraw", "withdraw box", JOptionPane.QUESTION_MESSAGE);
+                   double withmoney = Double.parseDouble(withdraw);
+                   if (withmoney <= balance) {
+                       balance -= withmoney;
+                   } else if (withmoney > balance) {
+                       JOptionPane.showMessageDialog(null, "Insuficient Balance");
+
+                   }
+                   JOptionPane.showMessageDialog(null, String.format("Balance : %.2f", balance));
+                   break;
+               case 2:
+                   String deposit = JOptionPane.showInputDialog(null,
+                           "How much money you deposit", "diposit box", JOptionPane.QUESTION_MESSAGE);
+
+                   double depmoney = Double.parseDouble(deposit);
+                   balance += depmoney;
+                   JOptionPane.showMessageDialog(null, String.format("Balance : %.2f", balance));
+                   break;
+               case 3:
+                   JOptionPane.showMessageDialog(null, String.format("BAlANCE : %.2f", balance));
+                   break;
+               default:
+                   JOptionPane.showMessageDialog(null, "Please Read Instraction Carefully &\nInput valid options");
+           }
+            options = JOptionPane.showInputDialog(null,
+                    "Welcome Your Account\nYou Need To Choose\n[1] Withdraw\n[2] Deposit\n[3] Cheak Balance\n[4] Exit",
+                    "Options",JOptionPane.QUESTION_MESSAGE);
+            cheak = Integer.parseInt(options);
+
+           }
+        JOptionPane.showMessageDialog(null," THANK YOU FOR KEEP TRUST ON US ");
+        }
+    }
+
+   /* class atm{
+        String id;
+        double balance;
+        double totalmoney = 0;
+        void Withdraw(double value){
+            if (value<=balance){
+                balance-=value;
+            }
+            else if (value>balance) {
+                System.out.println("Insuficient Balance");
+            }
+           public void deposit(double value){
+                deposit+=value;
+            }
+            void balance (double totalmoney){
+
+                balance==totalmoney;
+            }
+        }
+
+    }*/
